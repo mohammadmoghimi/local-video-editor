@@ -54,3 +54,122 @@ video {
   margin-top: 1rem;
   border-radius: 8px;
 }
+
+
+body {
+  background: radial-gradient(1200px 600px at 10% 10%, #3b1d5a, #0b0714);
+  overflow-x: hidden;
+}
+
+.home {
+  min-height: 100vh;
+  position: relative;
+  padding: 4rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.bg-glow {
+  position: absolute;
+  inset: -50%;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(157, 78, 221, 0.35), transparent 40%),
+    radial-gradient(circle at 70% 60%, rgba(67, 97, 238, 0.25), transparent 45%);
+  animation: float 18s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+@keyframes float {
+  0% { transform: translateY(-40px); }
+  100% { transform: translateY(40px); }
+}
+
+.hero {
+  text-align: center;
+  z-index: 1;
+  margin-bottom: 3rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 700;
+  background: linear-gradient(90deg, #c77dff, #5a8cff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  margin-top: 1rem;
+  font-size: 1.1rem;
+  color: #d3c7f3;
+  line-height: 1.6;
+}
+
+.tool-grid {
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 900px;
+}
+
+.tool-card {
+  position: relative;
+  padding: 2rem;
+  border-radius: 20px;
+  text-decoration: none;
+  color: #fff;
+  background: linear-gradient(160deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.tool-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.15), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.tool-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 30px 70px rgba(0,0,0,0.6);
+}
+
+.tool-card:hover::after {
+  opacity: 1;
+}
+
+.tool-card h2 {
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.tool-card p {
+  color: #d6ccff;
+  line-height: 1.5;
+}
+
+.trim {
+  border-left: 4px solid #c77dff;
+}
+
+.speed {
+  border-left: 4px solid #5a8cff;
+}
+
+.overlay {
+  border-left: 4px solid #ff7ad9;
+}
+
+header {
+  display: none;
+}

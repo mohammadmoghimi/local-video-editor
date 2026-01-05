@@ -1,27 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Clipchamp MVP</title>
-  <link rel="stylesheet" href="./src/css/main.css" />
-</head>
-<body>
-  <header>
-    <nav>
-      <a href="/" data-link>Home</a>
-      <a href="/trim" data-link>Trim</a>
-      <a href="/speed" data-link>Speed</a>
-      <a href="/overlay" data-link>Overlay</a>
-    </nav>
-  </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ClipLab — Video Editor</title>
 
-  <main id="app"></main>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
 
-  <footer>
-    <p>© 2025 Clipchamp MVP</p>
-  </footer>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <h1>ClipLab</h1>
+        <p>Create. Edit. Control your video — instantly.</p>
+      </header>
 
-  <script type="module" src="./src/js/main.js"></script>
-</body>
+      <section class="tools">
+        <a href="tool.html?tool=trim" class="tool-card">
+          <div class="icon">
+            <i class="fa-solid fa-scissors"></i>
+          </div>
+          <h2>Trim Video</h2>
+          <p>Cut unwanted parts and keep only what matters.</p>
+        </a>
+
+        <a href="tool.html?tool=speed" class="tool-card">
+          <div class="icon">
+            <i class="fa-solid fa-gauge-high"></i>
+          </div>
+          <h2>Speed Control</h2>
+          <p>Slow motion or hyper speed — your choice.</p>
+        </a>
+
+        <a href="tool.html?tool=text" class="tool-card">
+          <div class="icon">
+            <i class="fa-solid fa-font"></i>
+          </div>
+          <h2>Text Overlay</h2>
+          <p>Add stylish text directly onto your video.</p>
+        </a>
+      </section>
+    </main>
+  </body>
 </html>

@@ -4,7 +4,7 @@ import { renderSpeedPage } from './pages/speed.js';
 import { renderOverlayPage } from './pages/overlay.js';
 
 const routes = {
-  '/': renderHomePage,
+  '/home': renderHomePage,
   '/trim': renderTrimPage,
   '/speed': renderSpeedPage,
   '/overlay': renderOverlayPage,
