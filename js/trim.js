@@ -1,5 +1,5 @@
 // js/trim.js
-import { snapToFrame, formatTime } from './core.js';
+import { snapToFrame, formatTime } from "./core.js";
 
 export function init() {
   const video = document.getElementById("video");
@@ -19,9 +19,18 @@ export function init() {
 
   // Video upload
   const input = document.querySelector("input[type=file]");
+
   input.addEventListener("change", (e) => {
     const file = e.target.files[0];
     if (!file) return;
+
+    const maxSizeMB = 5;
+    if (file.size > maxSizeMB * 1024 * 1024) {
+      alert(`Please select a video smaller than ${maxSizeMB} MB`);
+      e.target.value = ""; // reset file input
+      return;
+    }
+
     video.src = URL.createObjectURL(file);
   });
 
