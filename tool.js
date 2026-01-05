@@ -134,8 +134,9 @@ video.addEventListener("loadedmetadata", () => {
 
 let duration = 0;
 let fps = 30;
-let startTime = 0;
-let endTime = 0;
+
+const startInput = document.getElementById("startTime");
+const endInput = document.getElementById("endTime");
 
 const track = document.querySelector(".timeline-track");
 const selection = document.getElementById("selection");
@@ -146,9 +147,13 @@ const endLabel = document.getElementById("endLabel");
 
 video.addEventListener("loadedmetadata", () => {
   duration = video.duration;
-  endTime = duration;
+
+  startInput.value = 0;
+  endInput.value = duration.toFixed(2);
+
   updateUI();
 });
+
 
 function snapToFrame(time) {
   const frameDuration = 1 / fps;
@@ -156,6 +161,9 @@ function snapToFrame(time) {
 }
 
 function updateUI() {
+  const startTime = parseFloat(startInput.value);
+  const endTime = parseFloat(endInput.value);
+
   const startPercent = (startTime / duration) * 100;
   const endPercent = (endTime / duration) * 100;
 
@@ -169,6 +177,7 @@ function updateUI() {
   endLabel.textContent = `${endTime.toFixed(2)}s`;
 }
 
+
 function attachDrag(handle, isStart) {
   handle.addEventListener("mousedown", (e) => {
     e.preventDefault();
@@ -180,14 +189,17 @@ function attachDrag(handle, isStart) {
 
       let time = snapToFrame(percent * duration);
 
+      const start = parseFloat(startInput.value);
+      const end = parseFloat(endInput.value);
+
       if (isStart) {
-        if (time >= endTime) return;
-        startTime = time;
-        video.currentTime = startTime;
+        if (time >= end) return;
+        startInput.value = time.toFixed(2);
+        video.currentTime = time;
       } else {
-        if (time <= startTime) return;
-        endTime = time;
-        video.currentTime = endTime;
+        if (time <= start) return;
+        endInput.value = time.toFixed(2);
+        video.currentTime = time;
       }
 
       updateUI();
@@ -203,14 +215,41 @@ function attachDrag(handle, isStart) {
   });
 }
 
+
 attachDrag(startHandle, true);
 attachDrag(endHandle, false);
 
-function trimVideo() {
-  if (endTime <= startTime) {
-    alert("Invalid trim range");
-    return;
+function clampInputs() {
+  let start = snapToFrame(parseFloat(startInput.value));
+  let end = snapToFrame(parseFloat(endInput.value));
+
+  start = Math.max(0, Math.min(start, duration));
+  end = Math.max(0, Math.min(end, duration));
+
+  if (start >= end) {
+    if (this === startInput) {
+      start = end - 1 / fps;
+    } else {
+      end = start + 1 / fps;
+    }
   }
+
+  startInput.value = start.toFixed(2);
+  endInput.value = end.toFixed(2);
+
+  video.currentTime = this === startInput ? start : end;
+  updateUI();
+}
+
+startInput.addEventListener("input", clampInputs);
+endInput.addEventListener("input", clampInputs);
+
+
+function trimVideo() {
+  const startTime = parseFloat(startInput.value);
+  const endTime = parseFloat(endInput.value);
+
+  if (endTime <= startTime) return;
 
   const stream = video.captureStream();
   const recorder = new MediaRecorder(stream, { mimeType: "video/webm" });
@@ -220,11 +259,8 @@ function trimVideo() {
   recorder.onstop = () => {
     const blob = new Blob(chunks, { type: "video/webm" });
     const url = URL.createObjectURL(blob);
-
-    const link = document.getElementById("downloadLink");
-    link.href = url;
-    link.style.display = "inline-block";
-    link.textContent = "Download trimmed video";
+    downloadLink.href = url;
+    downloadLink.style.display = "inline-block";
   };
 
   video.currentTime = startTime;
