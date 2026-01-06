@@ -139,8 +139,8 @@ video {
   width: fit-content;
   font-size: 0.9rem;
   color: #ffffff;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  margin-top: 15px;
 }
 
 .upload:hover {
@@ -199,3 +199,4 @@ video {
   transform: translateY(-3px);
   box-shadow: 0 8px 20px rgba(26, 111, 255, 0.6);
 }
+

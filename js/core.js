@@ -1,29 +1,46 @@
 // js/core.js
 export const tools = {
-  trim: {
-    title: "Trim Video",
-    description: "Cut a specific part of your video and export it.",
-    controls: `
-      <div class="control">
-        <label>Start Time (seconds)</label>
-        <input id="startTime" type="number" min="0" step="0.1" value="0" />
+trim: {
+  title: "Trim Video",
+  description: "Cut a specific part of your video and export it.",
+  controls: `
+    <div class="control">
+      <label>Start Time (seconds)</label>
+      <input id="startTime" type="number" min="0" step="0.1" value="0" />
+    </div>
+
+    <div class="control">
+      <label>End Time (seconds)</label>
+      <input id="endTime" type="number" min="0" step="0.1" />
+    </div>
+
+    <!-- Timeline placed here -->
+    <div class="timeline-wrapper" id="timelineWrapper">
+      <div class="timeline">
+        <div class="timeline-track">
+          <div class="timeline-selection" id="selection"></div>
+          <div class="handle start" id="startHandle"></div>
+          <div class="handle end" id="endHandle"></div>
+        </div>
+
+        <div class="time-labels">
+          <span id="startLabel">0.00s</span>
+          <span id="endLabel">0.00s</span>
+        </div>
       </div>
+    </div>
 
-      <div class="control">
-        <label>End Time (seconds)</label>
-        <input id="endTime" type="number" min="0" step="0.1" />
-      </div>
+    <button id="trimBtn" class="upload">
+      <i class="fa-solid fa-scissors"></i>
+      Trim & Export
+    </button>
 
-      <button id="trimBtn" class="upload">
-        <i class="fa-solid fa-scissors"></i>
-        Trim & Export
-      </button>
+    <a id="downloadLink" style="display:none;margin-top:1rem;" download>
+      Download trimmed video
+    </a>
+  `,
+},
 
-      <a id="downloadLink" style="display:none;margin-top:1rem;" download>
-        Download trimmed video
-      </a>
-    `,
-  },
 
   speed: {
     title: "Speed Control",
