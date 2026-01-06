@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ClipLab Tool</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="tool.css" />
+  </head>
+
+  <body>
+    <main class="tool-app">
+      <header class="tool-header">
+        <a href="index.html" class="back">
+          <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        <h1 id="toolTitle"></h1>
+        <p id="toolDescription"></p>
+      </header>
+
+      <section class="editor">
+        <div class="video-box">
+          <video id="video" controls></video>
+          <label class="upload">
+            <input type="file" accept="video/*" hidden />
+            <i class="fa-solid fa-upload"></i>
+            Upload Video
+          </label>
+        </div>
+
+        <div class="controls" id="toolControls"></div>
+      </section>
+    </main>
+
+    <script type="module" src="js/main.js"></script>
+
+  </body>
+</html>
