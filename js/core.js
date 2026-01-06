@@ -1,9 +1,9 @@
 // js/core.js
 export const tools = {
-trim: {
-  title: "Trim Video",
-  description: "Cut a specific part of your video and export it.",
-  controls: `
+  trim: {
+    title: "Trim Video",
+    description: "Cut a specific part of your video and export it.",
+    controls: `
     <div class="control">
       <label>Start Time (seconds)</label>
       <input id="startTime" type="number" min="0" step="0.1" value="0" />
@@ -14,7 +14,6 @@ trim: {
       <input id="endTime" type="number" min="0" step="0.1" />
     </div>
 
-    <!-- Timeline placed here -->
     <div class="timeline-wrapper" id="timelineWrapper">
       <div class="timeline">
         <div class="timeline-track">
@@ -39,19 +38,34 @@ trim: {
       Download trimmed video
     </a>
   `,
-},
-
-
-  speed: {
-    title: "Speed Control",
-    description: "Adjust playback speed of your video.",
-    controls: `
-      <div class="control">
-        <label>Speed</label>
-        <input type="range" min="0.25" max="3" step="0.25" value="1" />
-      </div>
-    `,
   },
+
+speed: {
+  title: "Speed Control",
+  description: "Adjust playback speed of your video.",
+  controls: `
+    <div class="control">
+      <label>Speed</label>
+
+      <div class="timeline-wrapper" id="speedTimelineWrapper">
+        <div class="timeline">
+          <div class="timeline-track" style="background: linear-gradient(90deg, #a855f7, #6366f1);">
+            <div class="handle speed" id="speedHandle"></div>
+          </div>
+          <div class="time-labels">
+            <span>0.25x</span>
+            <span>3x</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="speed-value">
+        <span>Speed: </span>
+        <span id="speedLabel">1x</span>
+      </div>
+    </div>
+  `,
+},
 
   text: {
     title: "Text Overlay",

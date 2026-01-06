@@ -17,3 +17,26 @@ if (!tools[toolKey]) {
     module.init();
   });
 }
+
+async function loadToolModule(toolKey) {
+  switch (toolKey) {
+    case "trim":
+      const { initTrimTool } = await import("./trim.js");
+      initTrimTool(document.querySelector(".editor"));
+      break;
+
+    case "speed":
+      const { initSpeedTool } = await import("./speed.js");
+      initSpeedTool(document.querySelector(".editor"));
+      break;
+
+    case "text":
+      const { initTextTool } = await import("./text.js");
+      initTextTool(document.querySelector(".editor"));
+      break;
+  }
+}
+
+// Example usage:
+loadToolModule(toolKey);
+

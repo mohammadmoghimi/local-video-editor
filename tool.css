@@ -112,6 +112,17 @@ video {
   right: 0;
 }
 
+.handle.speed {
+  position: absolute;
+  top: -6px;
+  width: 16px;
+  height: 24px;
+  background: #fff;
+  border-radius: 4px;
+  cursor: ew-resize;
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.6);
+}
+
 .time-labels {
   display: flex;
   justify-content: space-between;
