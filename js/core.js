@@ -81,6 +81,46 @@ speed: {
       </div>
     `,
   },
+
+  merge: {
+    title: "Merge Videos",
+    description: "Combine two videos into one seamless clip and download the result.",
+    controls: `
+      <div class="merge-controls">
+        <div class="merge-order-info">
+          <i class="fa-solid fa-circle-info"></i>
+          Video 1 plays first, followed by Video 2.
+        </div>
+
+        <div class="control">
+          <label>Output Resolution</label>
+          <select id="mergeResolution">
+            <option value="source">Match first video</option>
+            <option value="1280x720">720p (1280×720)</option>
+            <option value="1920x1080">1080p (1920×1080)</option>
+            <option value="640x480">480p (640×480)</option>
+          </select>
+        </div>
+
+        <button id="mergeBtn" class="upload" disabled>
+          <i class="fa-solid fa-layer-group"></i>
+          Merge & Export
+        </button>
+
+        <div id="mergeProgress" style="display:none;">
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="progressFill"></div>
+          </div>
+          <span id="progressLabel">Processing…</span>
+        </div>
+
+        <a id="mergeDownloadLink" style="display:none;" download="merged.webm">
+          <i class="fa-solid fa-download"></i>
+          Download Merged Video
+        </a>
+      </div>
+    `,
+  },
 };
 
 // Shared utility

@@ -211,3 +211,147 @@ video {
   box-shadow: 0 8px 20px rgba(26, 111, 255, 0.6);
 }
 
+
+/* ── Merge tool layout ───────────────────────────────────────────────── */
+.editor-merge {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 1.5rem;
+}
+
+.editor-merge #primaryVideoBox {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.editor-merge #secondaryVideoBox {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.editor-merge #toolControls {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+.video-box-labeled {
+  position: relative;
+}
+
+.video-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #b37cff;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.editor-merge video {
+  height: 260px;
+}
+
+/* ── Merge controls panel ────────────────────────────────────────────── */
+.merge-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.merge-order-info {
+  background: rgba(179, 124, 255, 0.12);
+  border: 1px solid rgba(179, 124, 255, 0.3);
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
+  font-size: 0.875rem;
+  color: #d4acff;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.merge-controls select {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.merge-controls select option {
+  background: #1a0a2e;
+  color: #fff;
+}
+
+/* Progress bar */
+#mergeProgress {
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.progress-bar-wrap {
+  width: 100%;
+  height: 8px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #a855f7, #6366f1);
+  border-radius: 8px;
+  transition: width 0.3s ease;
+}
+
+#progressLabel {
+  font-size: 0.85rem;
+  color: #ccc;
+}
+
+/* Download link for merge */
+#mergeDownloadLink {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1rem 1.5rem;
+  background: linear-gradient(90deg, #4f9eff, #1a6fff);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 5px 15px rgba(26, 111, 255, 0.4);
+}
+
+#mergeDownloadLink:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(26, 111, 255, 0.6);
+}
+
+@media (max-width: 750px) {
+  .editor-merge {
+    grid-template-columns: 1fr;
+  }
+  .editor-merge #secondaryVideoBox {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .editor-merge #toolControls {
+    grid-row: 3;
+  }
+  .editor-merge video {
+    height: 200px;
+  }
+}
