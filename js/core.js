@@ -1,9 +1,9 @@
 // js/core.js
 export const tools = {
-  trim: {
-    title: "Trim Video",
-    description: "Cut a specific part of your video and export it.",
-    controls: `
+    trim: {
+        title: "Trim Video",
+        description: "Cut a specific part of your video and export it.",
+        controls: `
     <div class="control">
       <label>Start Time (seconds)</label>
       <input id="startTime" type="number" min="0" step="0.1" value="0" />
@@ -38,12 +38,12 @@ export const tools = {
       Download trimmed video
     </a>
   `,
-  },
+    },
 
-speed: {
-  title: "Speed Control",
-  description: "Adjust playback speed of your video.",
-  controls: `
+    speed: {
+        title: "Speed Control",
+        description: "Adjust playback speed of your video.",
+        controls: `
     <div class="control">
       <label>Speed</label>
 
@@ -65,12 +65,12 @@ speed: {
       </div>
     </div>
   `,
-},
+    },
 
-  text: {
-    title: "Text Overlay",
-    description: "Add text on top of your video.",
-    controls: `
+    text: {
+        title: "Text Overlay",
+        description: "Add text on top of your video.",
+        controls: `
       <div class="control">
         <label>Text</label>
         <textarea rows="3" placeholder="Your text..."></textarea>
@@ -80,12 +80,12 @@ speed: {
         <input type="range" min="12" max="72" value="32" />
       </div>
     `,
-  },
+    },
 
-  merge: {
-    title: "Merge Videos",
-    description: "Combine two videos into one seamless clip and download the result.",
-    controls: `
+    merge: {
+        title: "Merge Videos",
+        description: "Combine two videos into one seamless clip and download the result.",
+        controls: `
       <div class="merge-controls">
         <div class="merge-order-info">
           <i class="fa-solid fa-circle-info"></i>
@@ -120,15 +120,46 @@ speed: {
         </a>
       </div>
     `,
-  },
+    },
+
+    gif: {
+        title: "Create GIF",
+        description: "Convert your video to GIF format.",
+        controls: `
+    <div class="control">
+      <label>Start Time (seconds)</label>
+      <input id="gifStart" type="number" min="0" step="0.1" value="0" />
+    </div>
+
+    <div class="control">
+      <label>End Time (seconds)</label>
+      <input id="gifEnd" type="number" min="0" step="0.1" />
+    </div>
+
+    <div class="control">
+      <label>GIF Width (px)</label>
+      <input id="gifWidth" type="number" value="480" />
+    </div>
+
+    <button id="gifBtn" class="upload">
+      <i class="fa-solid fa-image"></i>
+      Convert to GIF
+    </button>
+
+    <a id="gifDownload" style="display:none;margin-top:1rem;" download="output.gif">
+      Download GIF
+    </a>
+  `,
+    },
+
 };
 
 // Shared utility
 export function snapToFrame(time, fps = 30) {
-  const frameDuration = 1 / fps;
-  return Math.round(time / frameDuration) * frameDuration;
+    const frameDuration = 1 / fps;
+    return Math.round(time / frameDuration) * frameDuration;
 }
 
 export function formatTime(seconds) {
-  return seconds.toFixed(2) + "s";
+    return seconds.toFixed(2) + "s";
 }
