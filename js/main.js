@@ -19,13 +19,13 @@ if (!tools[toolKey]) {
 
     const primaryBox = document.getElementById("primaryVideoBox");
     primaryBox.classList.add("video-box-labeled");
-    primaryBox.insertAdjacentHTML("afterbegin", `<div class="video-label"><i class="fa-solid fa-1"></i> Video 1</div>`);
+    primaryBox.insertAdjacentHTML("afterbegin", `<div class="video-label"> Video 1</div>`);
 
     const secondBox = document.createElement("div");
     secondBox.className = "video-box video-box-labeled";
     secondBox.id = "secondaryVideoBox";
     secondBox.innerHTML = `
-      <div class="video-label"><i class="fa-solid fa-2"></i> Video 2</div>
+      <div class="video-label"> Video 2</div>
       <video id="video2" controls></video>
       <label class="upload">
         <input type="file" id="fileInput2" accept="video/*" hidden />

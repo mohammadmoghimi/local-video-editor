@@ -85,3 +85,7 @@ export function initSpeedTool(videoContainer) {
     }, video.duration * 1000 / speed);
   });
 }
+
+export function init() {
+  initSpeedTool(document.querySelector(".editor"));
+}
